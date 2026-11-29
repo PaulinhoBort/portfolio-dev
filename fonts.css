@@ -1,32 +1,10 @@
-/*
-  ANOTAÇÕES DO ARQUIVO fonts.css
-
-  Este arquivo guarda SÓ as fontes do projeto. Deixei separado do style.css para,
-  se eu quiser mudar o estilo das letras, mexer em um lugar só.
-
-  Fontes que escolhi (todas gratuitas, licença SIL Open Font License, uso livre):
-    Bowlby One  -> títulos. Letras grossas e redondas, de impacto, no clima dos letreiros de GTA.
-    Outfit      -> textos corridos. Moderna, limpa e fácil de ler no celular.
-    Space Mono  -> etiquetas pequenas (tags, rótulos). Monoespaçada, com cara de código.
-
-  Observação: a fonte original do logo do GTA (Pricedown) tem licença própria e não é
-  livre para uso comercial, então usei a Bowlby One, que tem a mesma pegada pesada e é livre.
-*/
-
-
 /* ===== PASSO 1: carregar as fontes ===== */
 
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 /*
   Anotação: @import traz outro arquivo CSS para dentro deste. Aqui, o arquivo vem do
   Google Fonts e tem as regras @font-face que dizem ao navegador onde baixar cada fonte.
-  O @import precisa ser a PRIMEIRA instrução do arquivo (só comentários podem vir antes).
-
-  wght@300;400;500;600;700 são as espessuras que eu uso da Outfit. Pedir só as necessárias
-  deixa a página mais leve. display=swap mostra o texto com uma fonte reserva enquanto a
-  fonte final carrega, para a tela não ficar em branco.
-*/
-
+  O @import precisa ser a PRIMEIRA instrução do arquivo 
 
 /* ===== PASSO 2 (opcional): usar as fontes como ARQUIVOS DO MEU PROJETO ===== */
 
