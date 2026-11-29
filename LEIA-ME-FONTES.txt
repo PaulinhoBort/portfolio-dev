@@ -1,0 +1,39 @@
+FONTES DO PROJETO PORTFOLIO
+
+Este projeto usa tres fontes gratuitas do Google Fonts, todas com a licenca SIL Open Font License 1.1 (uso livre, inclusive comercial, mantendo o texto da licenca junto da fonte).
+
+1. Bowlby One
+   Uso: titulos.
+   Autor: Vernon Adams.
+   Pagina: https://fonts.google.com/specimen/Bowlby+One
+
+2. Outfit
+   Uso: textos corridos.
+   Autor: Outfit.io (Rodrigo Fuenzalida).
+   Pagina: https://fonts.google.com/specimen/Outfit
+
+3. Space Mono
+   Uso: etiquetas e rotulos pequenos.
+   Autor: Colophon Foundry.
+   Pagina: https://fonts.google.com/specimen/Space+Mono
+
+Sobre a fonte do logo do GTA: o logo original usa a Pricedown, que tem licenca propria e nao e livre para uso comercial. Por isso o projeto usa a Bowlby One, que tem a mesma pegada pesada e e livre.
+
+
+COMO O PROJETO CARREGA AS FONTES HOJE
+
+O arquivo fonts.css usa o comando @import para carregar as fontes direto do Google Fonts. Basta estar conectado a internet. Se a conexao falhar, a pagina usa fontes reservas do sistema (DejaVu Sans, Arial Black, Segoe UI) e continua funcionando.
+
+
+COMO USAR OS ARQUIVOS DAS FONTES DENTRO DO PROPRIO PROJETO (SEM DEPENDER DO GOOGLE)
+
+1. Abra cada pagina acima, clique em "Get font" e depois em "Download all". Vai baixar um arquivo .zip.
+2. Extraia o .zip e copie os arquivos .ttf para esta pasta (fontes). Nomes tipicos:
+   - BowlbyOne-Regular.ttf
+   - Outfit-VariableFont_wght.ttf
+   - SpaceMono-Regular.ttf e SpaceMono-Bold.ttf
+3. Copie tambem o arquivo OFL.txt que vem em cada .zip e deixe junto das fontes (ele traz o texto da licenca).
+4. Abra o fonts.css, apague (ou comente) a linha do @import do PASSO 1 e remova os comentarios do bloco do PASSO 2, ajustando os nomes dos arquivos se forem diferentes.
+5. Publique a pasta fontes junto com o resto do projeto no GitHub Pages.
+
+Dica: o formato .woff2 e mais leve que o .ttf e carrega mais rapido. O site gwfh.mranftl.com (Google Fonts Helper) entrega os arquivos ja convertidos.
