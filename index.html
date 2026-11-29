@@ -1,0 +1,403 @@
+<!doctype html>
+<!--
+  ANOTAÇÕES DO ARQUIVO index.html
+
+  Esta é a versão SIMPLES do meu portfólio: só HTML e CSS, sem nenhum JavaScript.
+  Aqui ficam o conteúdo e a estrutura. A aparência está no style.css e as fontes no fonts.css.
+
+  Os 4 arquivos do projeto:
+    index.html  -> o conteúdo (este)
+    style.css   -> a aparência e as animações
+    fonts.css   -> as fontes
+    README.md   -> a explicação do projeto
+
+  Para adicionar um site novo, eu procuro o comentário "COPIE ESTE BLOCO" mais abaixo.
+-->
+<html lang="pt-BR">
+  <!-- Anotação: lang="pt-BR" avisa o navegador que a página é em português do Brasil. -->
+
+  <head>
+    <meta charset="UTF-8" />
+    <!-- charset UTF-8: faz acentos e cedilha aparecerem direito. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport: faz a página se ajustar à largura do celular. -->
+
+    <meta
+      name="description"
+      content="Portfólio de Paulo Bortkevicz. Veja meus projetos!"
+    />
+    <!-- description: o resumo que aparece no Google e quando alguém compartilha o link. -->
+
+    <meta name="theme-color" content="#0c0614" />
+    <!-- theme-color: pinta a barra do navegador do celular com a cor do fundo do site. -->
+
+    <title>Paulo Bortkevicz // Portfólio</title>
+    <!-- title: o texto da aba do navegador. -->
+
+    <link rel="stylesheet" href="fonts.css" />
+    <!-- Primeiro eu ligo o arquivo das fontes... -->
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- ...e depois o de estilos. A ordem importa, porque o style.css usa variáveis criadas no fonts.css. -->
+  </head>
+
+  <body>
+    <!-- ===== TOPO ===== -->
+
+    <header class="topo">
+      <!-- header: a parte de cima da página, com o logo e o menu. -->
+
+      <a class="logo" href="#inicio" aria-label="Voltar ao início"
+        >PB<span>.</span></a
+      >
+      <!-- O logo: as minhas iniciais. href="#inicio" leva até o elemento que tem id="inicio". -->
+
+      <nav class="menu" aria-label="Principal">
+        <!-- nav: um bloco de links de navegação. aria-label dá um nome a ele para leitores de tela. -->
+
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre mim</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- main: o conteúdo principal da página. -->
+
+      <!-- ===== SEÇÃO 1: INÍCIO ===== -->
+
+      <section id="inicio" class="heroi">
+        <!-- section: uma seção da página. O id permite que os links do menu cheguem até aqui. -->
+
+        <div class="sol" aria-hidden="true"></div>
+        <!-- O sol listrado. É só decoração (desenhada no CSS), por isso aria-hidden="true", que esconde dos leitores de tela. -->
+
+        <div class="chao" aria-hidden="true"></div>
+        <!-- O chão em grade, também só decoração. -->
+
+        <div class="heroi-conteudo">
+          <p class="etiqueta">Paulo Bortkevicz // Desenvolvedor Full Stack</p>
+          <!-- p: um parágrafo. A classe "etiqueta" deixa este texto pequeno, espaçado e colorido. -->
+
+          <h1>Meus <span>projetos</span> web.</h1>
+          <!-- h1: o título principal. O span deixa só a palavra "projetos" com outra cor. -->
+
+          <p class="heroi-texto">
+            Desenvolvedor web em formação, apaixonado por transformar ideias em
+            experiências digitais. Projetos web de ponta a ponta, do design à
+            programação, criando sites responsivos, funcionais e otimizados para
+            ficarem online.
+          </p>
+
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <!-- Um link com cara de botão que desce até a seção de projetos. -->
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO 2: PROJETOS ===== -->
+
+      <section id="projetos" class="secao">
+        <p class="etiqueta">// Projetos</p>
+        <h2>Prévia dos meus sites</h2>
+
+        <div class="cartoes">
+          <!-- Esta caixa guarda os cartões. No CSS, ela vira uma grade que organiza os cartões lado a lado. -->
+
+          <!--
+          ┌────────────────────────────────────────────────────────────────────┐
+          │  COPIE ESTE BLOCO para adicionar um site novo                      │
+          │                                                                    │
+          │  1. Copio um <article> inteiro, desde "<article" até "</article>". │
+          │  2. Colo logo abaixo do último cartão.                             │
+          │  3. Troco os 5 pontos marcados com "TROCAR":                       │
+          │       a) o endereço do site (aparece em 3 lugares do bloco)        │
+          │       b) o título do iframe (para leitores de tela)                │
+          │       c) o nome do projeto                                         │
+          │       d) a descrição                                               │
+          │       e) o endereço do código no GitHub                            │
+          │  4. Salvo e atualizo a página.                                     │
+          └────────────────────────────────────────────────────────────────────┘
+        -->
+
+          <!-- ---------- CARTÃO 1: CYBER-SPLIT ---------- -->
+
+          <article class="cartao">
+            <!-- article: um bloco de conteúdo que faz sentido sozinho. Cada projeto é um. -->
+
+            <div class="previa">
+              <!-- A janelinha com a prévia do site. -->
+
+              <iframe
+                src="https://paulinhobort.github.io/Cyber-Split/"
+                title="Prévia do site Cyber-Split"
+                loading="lazy"
+                tabindex="-1"
+                scrolling="no"
+                sandbox="allow-scripts allow-same-origin"
+                referrerpolicy="no-referrer"
+              ></iframe>
+              <!--
+              iframe: abre outro site dentro desta página, como uma janela. É assim que eu mostro a
+              prévia sem precisar de imagem. Cada atributo tem um motivo:
+                src            -> o endereço do site que aparece na prévia (TROCAR: endereço do site)
+                title          -> descreve a prévia para leitores de tela (TROCAR: título do iframe)
+                loading="lazy" -> só carrega quando o cartão chega perto da tela, deixando a página mais leve
+                tabindex="-1"  -> o teclado (tecla Tab) não entra na prévia, só no botão
+                scrolling="no" -> sem barra de rolagem dentro da prévia
+                sandbox        -> limita o que o site de dentro pode fazer, por segurança
+                referrerpolicy -> não informa de onde a pessoa veio
+            -->
+
+              <a
+                class="previa-link"
+                href="https://paulinhobort.github.io/Cyber-Split/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Abrir o site Cyber-Split"
+              ></a>
+              <!--
+              Um link transparente por cima da prévia (TROCAR: endereço do site).
+              Assim, clicar na prévia abre o site de verdade. Não dá para colocar um link em volta do iframe,
+              então eu coloco este por cima. target="_blank" abre em outra aba; rel="noopener" é uma proteção de segurança.
+            --></div>
+
+            <div class="cartao-corpo">
+              <p class="categoria">Landing page + calculadora</p>
+              <h3>Cyber-Split</h3>
+              <!-- h3: o nome do projeto (TROCAR: nome). -->
+
+              <p class="descricao">
+                Landing page com uma calculadora para dividir a conta de
+                churrasco, restaurante, viagem e festa. Cadastro as pessoas e os
+                gastos e vejo quanto cada um paga.
+              </p>
+              <!-- A descrição (TROCAR: descrição). -->
+
+              <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <!-- ul: lista sem ordem. Cada li é uma etiqueta com uma tecnologia usada. -->
+
+              <div class="botoes">
+                <a
+                  class="botao botao-pequeno"
+                  href="https://paulinhobort.github.io/Cyber-Split/"
+                  target="_blank"
+                  rel="noopener"
+                  >Abrir site</a
+                >
+                <a
+                  class="botao botao-pequeno botao-contorno"
+                  href="https://github.com/paulinhobort/Cyber-Split"
+                  target="_blank"
+                  rel="noopener"
+                  >Código</a
+                >
+                <!-- Dois botões: um para o site e outro para o código no GitHub (TROCAR: endereço do código). -->
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- CARTÃO 2: JOGO DA MEMÓRIA ---------- -->
+
+          <article class="cartao">
+            <div class="previa">
+              <iframe
+                src="https://paulinhobort.github.io/jogo-da-memoria-do-paulinho/"
+                title="Prévia do Jogo da Memória do Paulinho"
+                loading="lazy"
+                tabindex="-1"
+                scrolling="no"
+                sandbox="allow-scripts allow-same-origin"
+                referrerpolicy="no-referrer"
+              ></iframe>
+
+              <a
+                class="previa-link"
+                href="https://paulinhobort.github.io/jogo-da-memoria-do-paulinho/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Abrir o Jogo da Memória do Paulinho"
+              ></a>
+            </div>
+
+            <div class="cartao-corpo">
+              <p class="categoria">Jogo</p>
+              <h3>Jogo da Memória do Paulinho</h3>
+              <p class="descricao">
+                Um jogo da memória com contador de jogadas e botão de reiniciar,
+                que funciona no computador e no celular.
+              </p>
+
+              <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+
+              <div class="botoes">
+                <a
+                  class="botao botao-pequeno"
+                  href="https://paulinhobort.github.io/jogo-da-memoria-do-paulinho/"
+                  target="_blank"
+                  rel="noopener"
+                  >Abrir site</a
+                >
+                <a
+                  class="botao botao-pequeno botao-contorno"
+                  href="https://github.com/paulinhobort/jogo-da-memoria-do-paulinho"
+                  target="_blank"
+                  rel="noopener"
+                  >Código</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- CARTÃO 3: CARDS EXPANSÍVEIS ---------- -->
+
+          <article class="cartao">
+            <div class="previa">
+              <iframe
+                src="https://paulinhobort.github.io/cards-expansiveis/"
+                title="Prévia do site Cards Expansíveis de Viagem"
+                loading="lazy"
+                tabindex="-1"
+                scrolling="no"
+                sandbox="allow-scripts allow-same-origin"
+                referrerpolicy="no-referrer"
+              ></iframe>
+
+              <a
+                class="previa-link"
+                href="https://paulinhobort.github.io/cards-expansiveis/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Abrir o site Cards Expansíveis de Viagem"
+              ></a>
+            </div>
+
+            <div class="cartao-corpo">
+              <p class="categoria">Site</p>
+              <h3>Cards Expansíveis de Viagem</h3>
+              <p class="descricao">
+                Página responsiva com cards de destinos de viagem que se
+                expandem, criada para praticar layout e responsividade.
+              </p>
+
+              <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Responsivo</li>
+              </ul>
+
+              <div class="botoes">
+                <a
+                  class="botao botao-pequeno"
+                  href="https://paulinhobort.github.io/cards-expansiveis/"
+                  target="_blank"
+                  rel="noopener"
+                  >Abrir site</a
+                >
+                <a
+                  class="botao botao-pequeno botao-contorno"
+                  href="https://github.com/paulinhobort/cards-expansiveis"
+                  target="_blank"
+                  rel="noopener"
+                  >Código</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- AQUI EU COLO O PRÓXIMO CARTÃO de ARTICLE a ARTICLE ---------- -->
+           
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO 3: SOBRE MIM ===== -->
+
+      <section id="sobre" class="secao sobre">
+        <p class="etiqueta">// Sobre mim</p>
+        <h2>Sobre mim</h2>
+
+        <div class="sobre-cartao">
+          <p>
+            Trago 12 anos de experiência como Analista Financeiro em
+            operações nacionais e internacionais, onde precisão, prazo e responsabilidade
+            faziam parte do dia a dia, e hoje aplico essa mesma disciplina em
+            cada linha de código. Minha missão é simplificar o que é complexo e
+            entregar soluções digitais claras, responsivas e fáceis de usar.
+            Mais do que escrever código, gosto de entender o porquê de cada
+            decisão, e por isso documento cada passo dos meus projetos. Estou em
+            busca de uma vaga de estágio ou júnior em desenvolvimento de
+            software.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO 4: CONTATO ===== -->
+
+      <section id="contato" class="secao contato">
+        <p class="etiqueta">// Contato</p>
+        <h2>Vamos conversar?</h2>
+        </p>
+
+        <div class="contato-links">
+          <a
+            class="contato-cartao"
+            href="https://www.linkedin.com/in/paulo-bort"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contato-rotulo">LinkedIn</span>
+            <span class="contato-detalhe">linkedin.com/in/paulo-bort</span>
+          </a>
+          <!-- Cada contato é um link inteiro. Para mudar o endereço, troco o href. -->
+
+          <a
+            class="contato-cartao"
+            href="https://github.com/paulinhobort"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contato-rotulo">GitHub</span>
+            <span class="contato-detalhe">github.com/paulinhobort</span>
+          </a>
+
+          <a class="contato-cartao" href="mailto:paulobortkevicz@hotmail.com">
+            <span class="contato-rotulo">E-mail</span>
+            <span class="contato-detalhe">paulobortkevicz@hotmail.com</span>
+            <!-- mailto: faz o link abrir o programa de e-mail já com o destinatário preenchido. -->
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+
+    <footer class="rodape">
+      <p>&copy; 2026 Paulo Bortkevicz</p>
+      <!-- &copy; é o código HTML do símbolo de copyright. -->
+      <a
+        href="https://api.whatsapp.com/send/?phone=5511956547947"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="
+          display: inline-block;
+          padding: 12px 12px;
+          background: #25d366;
+          color: #fff;
+          text-decoration: none;
+          border-radius: 50px;
+          font-weight: bold;
+        "
+      >
+        Falar no WhatsApp
+      </a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,714 @@
+/*
+  ANOTAÇÕES DO ARQUIVO style.css
+
+  Aqui ficam a aparência e as animações do meu portfólio simples. As fontes estão no fonts.css.
+  Não tem JavaScript: todas as animações são feitas só com CSS.
+
+  Como eu li a estrutura de uma regra:  seletor { propriedade: valor; }
+  O seletor diz QUEM recebe o estilo, e cada linha dentro das chaves diz COMO ele fica.
+
+  O visual é inspirado no pôr do sol de Vice City, do GTA 6: azul-cobalto, roxo, magenta,
+  rosa choque e laranja sobre um fundo quase preto. (Os códigos hex são aproximações minhas.)
+*/
+
+/* ===== PASSO 1: variáveis (as cores do projeto) ===== */
+
+:root {
+  /* Anotação: variáveis CSS começam com "--". Se eu mudar uma cor aqui, ela muda no site inteiro. */
+
+  --noite: #0c0614; /* O fundo da página: quase preto, com um toque de roxo. */
+  --cartao: #1a0d30; /* O fundo dos cartões: roxo escuro. */
+  --violeta: #7a2cf0; /* O roxo do céu. */
+  --magenta: #e6269f; /* O magenta forte. */
+  --rosa: #ff4fa0; /* O rosa choque, a cor mais marcante do GTA 6. */
+  --laranja: #ff7a1c; /* O laranja queimado do horizonte. */
+  --amarelo: #ffc23d; /* O amarelo do sol. */
+  --turquesa: #1de2d1; /* O verde-água neon, usado só em pequenos detalhes. */
+  --creme: #fff4e6; /* A cor dos textos: um branco quente. */
+  --suave: #cdbfe0; /* A cor dos textos secundários: lilás claro. */
+  --linha: rgba(
+    255,
+    255,
+    255,
+    0.14
+  ); /* A cor das bordas finas: branco bem transparente. */
+  --por-do-sol: linear-gradient(
+    80deg,
+    var(--rosa),
+    var(--laranja),
+    var(--amarelo)
+  ); /* O degradê dos botões e destaques. */
+  --margem: 20px; /* A distância entre o conteúdo e a borda da tela. */
+  --escala: 0.2815; /* O quanto eu encolho os sites das prévias. Explico no PASSO 7. */
+}
+
+/* ===== PASSO 2: regras gerais da página ===== */
+
+* {
+  box-sizing: border-box; /* Faz o padding e a borda ficarem DENTRO da largura declarada, sem estourar a tela. */
+}
+
+html {
+  scroll-behavior: smooth; /* Os links do menu rolam a página suavemente. */
+  scroll-padding-top: 72px; /* Ao rolar até uma seção, para 72px antes, para o topo fixo não cobrir o título. */
+}
+
+body {
+  margin: 0; /* Tiro a margem padrão do navegador. */
+  font-family: var(--fonte-texto); /* Fonte dos textos (vem do fonts.css). */
+  font-size: 18px; /* Tamanho padrão do texto. */
+  line-height: 1.6; /* Altura da linha: 1,6 vez o tamanho da letra, para ler com conforto. */
+  color: var(--creme); /* Cor padrão do texto. */
+  background:
+    radial-gradient(
+      ellipse at 100% 30%,
+      rgba(122, 44, 240, 0.18),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 0% 70%,
+      rgba(230, 38, 159, 0.14),
+      transparent 50%
+    ),
+    var(--noite); /* Dois clarões coloridos por cima da cor sólida do fundo. */
+  background-attachment: fixed; /* O fundo fica parado enquanto a página rola. */
+  overflow-x: hidden; /* Esconde qualquer coisa que passe da largura da tela, evitando rolagem lateral. */
+}
+
+a {
+  color: inherit; /* Os links herdam a cor do texto em volta, em vez de ficarem azuis. */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo); /* Títulos com a fonte pesada. */
+  font-weight: 400; /* A Bowlby One já é grossa, então tiro o negrito extra do navegador. */
+  text-transform: uppercase; /* Letras maiúsculas só na aparência. */
+  line-height: 1.1; /* Linhas bem juntas, estilo cartaz. */
+  margin: 0; /* Sem margem padrão. */
+  overflow-wrap: anywhere; /* Se uma palavra for longa demais, ela quebra para não passar da tela. */
+}
+
+p {
+  margin: 0 0 16px; /* Espaço só embaixo de cada parágrafo. */
+}
+
+:focus-visible {
+  outline: 3px solid var(--turquesa); /* Contorno turquesa para quem navega com o teclado (tecla Tab). */
+  outline-offset: 3px; /* Afasta o contorno 3px do elemento. */
+}
+
+::selection {
+  background: var(
+    --rosa
+  ); /* Cor do fundo do texto quando eu seleciono com o mouse. */
+  color: var(--noite); /* Cor da letra selecionada. */
+}
+
+.etiqueta {
+  margin-bottom: 18px; /* Espaço até o título. */
+  font-family: var(--fonte-mono); /* Fonte monoespaçada. */
+  font-size: 26px; /* Pequena. */
+  letter-spacing: 0.16em; /* Bem espaçada. */
+  text-transform: uppercase; /* Maiúsculas. */
+  color: var(--turquesa); /* Turquesa neon. */
+}
+
+/* ===== PASSO 3: topo da página ===== */
+
+.topo {
+  position: fixed; /* O topo acompanha a rolagem. */
+  top: 0; /* Colado no alto. */
+  left: 0; /* Colado à esquerda. */
+  right: 0; /* Colado à direita (com left e right, ele ocupa a largura toda). */
+  z-index: 100; /* Fica acima do conteúdo. */
+  display: flex; /* Flexbox: logo de um lado e menu do outro. */
+  align-items: center; /* Alinha tudo no meio, na vertical. */
+  justify-content: space-between; /* Empurra o logo para a esquerda e o menu para a direita. */
+  padding: 14px var(--margem); /* Espaço interno: 14px em cima e embaixo, e a margem dos lados. */
+  background: rgba(12, 6, 20, 0.78); /* Fundo escuro semitransparente. */
+  backdrop-filter: blur(
+    10px
+  ); /* Desfoca o que passa por trás, como vidro fosco. */
+  border-bottom: 1px solid var(--linha); /* Uma linha fina embaixo. */
+}
+
+.logo {
+  font-family: var(--fonte-titulo); /* Fonte pesada. */
+  font-size: 26px; /* Tamanho do logo. */
+  text-decoration: none; /* Tiro o sublinhado do link. */
+  background: var(--por-do-sol); /* O degradê vira o fundo do texto... */
+  -webkit-background-clip: text; /* ...recortado no formato das letras (versão com prefixo). */
+  background-clip: text; /* O mesmo, na versão padrão. */
+  color: transparent; /* Letra transparente, para aparecer o degradê que está atrás. */
+}
+
+.logo span {
+  -webkit-text-fill-color: var(
+    --turquesa
+  ); /* O ponto final do logo fica turquesa, fora do degradê. */
+}
+
+.menu {
+  display: flex; /* Os links ficam em linha. */
+  gap: 26px; /* Espaço entre os links. */
+}
+
+.menu a {
+  font-family: var(--fonte-mono); /* Fonte monoespaçada. */
+  font-size: 14px; /* Pequena. */
+  letter-spacing: 0.1em; /* Espaço entre as letras. */
+  text-transform: uppercase; /* Maiúsculas. */
+  text-decoration: none; /* Sem sublinhado. */
+  color: var(--suave); /* Cor discreta. */
+  transition: color 0.2s; /* Anima a troca de cor. */
+}
+
+.menu a:hover {
+  color: var(--rosa); /* Rosa quando o mouse passa por cima. */
+}
+
+/* ===== PASSO 4: botões ===== */
+
+.botao {
+  display: inline-block; /* Aceita padding e largura, mas continua na linha. */
+  padding: 14px 32px; /* Espaço interno: 14px em cima e embaixo, 32px dos lados. */
+  border: 0px solid transparent; /* Borda invisível, só para o botão não mudar de tamanho nas variações. */
+  border-radius: 999px; /* Arredondamento enorme: deixa o botão como uma pílula. */
+  font-family: var(--fonte-texto); /* Fonte do texto. */
+  font-weight: 700; /* Negrito. */
+  font-size: 16px; /* Tamanho do texto. */
+  text-decoration: none; /* Sem sublinhado. */
+  color: #1a0630; /* Letra roxo bem escuro, com bom contraste sobre o degradê claro. */
+  background: var(--por-do-sol); /* Fundo com o degradê do pôr do sol. */
+  background-size: 200% 100%; /* O degradê é 2x mais largo que o botão, para poder deslizar. */
+  transition:
+    transform 0.2s,
+    background-position 0.4s,
+    box-shadow 0.3s,
+    background-color 0.3s,
+    color 0.3s; /* Anima várias propriedades. */
+}
+
+.botao:hover {
+  background-position: 100% 0; /* Ao passar o mouse, o degradê desliza para o outro lado. */
+  box-shadow: 0 0 26px rgba(255, 79, 160, 0.6); /* E o botão ganha um brilho rosa em volta. */
+  transform: translateY(-2px); /* E sobe 2px. */
+}
+
+.botao:active {
+  transform: scale(
+    0.99
+  ); /* Ao clicar, o botão encolhe um pouco, como se fosse apertado. */
+}
+
+.botao-pequeno {
+  padding: 9px 22px; /* Versão menor, usada nos cartões. */
+  font-size: 15px; /* Texto menor. */
+}
+
+.botao-contorno {
+  background: transparent; /* Sem preenchimento. */
+  border-color: var(--creme); /* Só a borda, em cor creme. */
+  color: var(--creme); /* Letra na mesma cor. */
+}
+
+.botao-contorno:hover {
+  background: var(--creme); /* Ao passar o mouse, o botão se preenche... */
+  color: var(--noite); /* ...e a letra escurece para continuar legível. */
+  box-shadow: none; /* Sem o brilho rosa. */
+}
+
+/* ===== PASSO 5: o herói (primeira tela) ===== */
+
+.heroi {
+  position: relative; /* Para o sol e o chão se posicionarem dentro dele. */
+  min-height: 78vh; /* No mínimo 78% da altura da tela (vh = "viewport height"). */
+  overflow: hidden; /* Corta o que o cenário tiver de sobra. */
+  display: flex; /* Flexbox para posicionar o conteúdo. */
+  align-items: center; /* Conteúdo centralizado na vertical. */
+  background: linear-gradient(
+    180deg,
+    #0c0614 0%,
+    #1c1170 22%,
+    #4a24c9 44%,
+    #9b27b5 62%,
+    #e6269f 78%,
+    #ff6a3a 90%,
+    #ffc23d 100%
+  ); /* O céu: do roxo-noite ao amarelo, como o logo do GTA 6. */
+}
+
+.heroi::before {
+  content: ""; /* Todo pseudo-elemento precisa de "content", mesmo vazio. Este é o campo de estrelas. */
+  position: absolute; /* Dentro do herói. */
+  inset: 0 0 50% 0; /* Só a metade de cima. (inset: top right bottom left.) */
+  background:
+    radial-gradient(1.5px 1.5px at 8% 24%, #fff, transparent),
+    radial-gradient(1px 1px at 19% 62%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 31% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 42% 50%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 53% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 64% 10%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 72% 56%, #fff, transparent),
+    radial-gradient(1px 1px at 81% 32%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 96% 46%, #fff, transparent); /* Cada linha é um pontinho branco numa posição (x% y%). */
+  animation: brilhar 4s ease-in-out infinite alternate; /* As estrelas "piscam" devagar, indo e voltando. */
+}
+
+@keyframes brilhar {
+  /* Anotação: @keyframes descreve uma animação, do início (from) ao fim (to). */
+
+  from {
+    opacity: 0.3;
+  } /* Começa mais fraca... */
+  to {
+    opacity: 0.95;
+  } /* ...e vai até quase total. */
+}
+
+.heroi::after {
+  content: ""; /* Pseudo-elemento vazio: uma camada escura para o texto ler melhor. */
+  position: absolute; /* Cobre o herói. */
+  inset: 0; /* Cobre tudo. */
+  background: linear-gradient(
+    90deg,
+    rgba(12, 6, 20, 0.62) 0%,
+    rgba(12, 6, 20, 0.25) 50%,
+    transparent 78%
+  ); /* Escuro à esquerda, onde está o texto, e transparente à direita, onde está o sol. */
+  pointer-events: none; /* Os cliques atravessam a camada. */
+}
+
+.sol {
+  position: absolute; /* Dentro do herói. */
+  right: 9%; /* Fica no lado direito. */
+  bottom: 14%; /* A parte de baixo fica escondida atrás do chão, como um sol se pondo. */
+  width: clamp(
+    170px,
+    28vw,
+    360px
+  ); /* Cresce com a tela, entre 170px e 360px. */
+  aspect-ratio: 1; /* Altura sempre igual à largura: um quadrado, que o border-radius transforma em círculo. */
+  border-radius: 50%; /* Redondo. */
+  background: linear-gradient(
+    180deg,
+    #ffc23d 0%,
+    #ff9a2e 35%,
+    #ff4fa0 70%,
+    #e6269f 100%
+  ); /* Degradê do amarelo ao magenta. */
+  box-shadow: 0 0 90px rgba(255, 79, 160, 0.55); /* Brilho grande em volta do sol. */
+  -webkit-mask-image: linear-gradient(
+    #000 0 56%,
+    transparent 56% 60%,
+    #000 60% 66%,
+    transparent 66% 71%,
+    #000 71% 78%,
+    transparent 78% 84%,
+    #000 84% 92%,
+    transparent 92% 98%,
+    #000 98%
+  ); /* Máscara (versão com prefixo): corta listras horizontais, cada vez mais grossas, na parte de baixo. */
+  mask-image: linear-gradient(
+    #000 0 56%,
+    transparent 56% 60%,
+    #000 60% 66%,
+    transparent 66% 71%,
+    #000 71% 78%,
+    transparent 78% 84%,
+    #000 84% 92%,
+    transparent 92% 98%,
+    #000 98%
+  ); /* A mesma máscara, na versão padrão. Preto aparece; transparent some. */
+  z-index: 1; /* Na frente do céu e atrás do chão. */
+}
+
+.chao {
+  position: absolute; /* Dentro do herói. */
+  left: 0; /* Encostado na esquerda. */
+  right: 0; /* Encostado na direita. */
+  bottom: 0; /* Encostado embaixo. */
+  height: 2%; /* Ocupa os 22% de baixo. */
+  overflow: hidden; /* Corta a grade que passar da área. */
+  perspective: 260px; /* Dá profundidade 3D para a grade inclinada lá dentro. */
+  background: linear-gradient(
+    180deg,
+    #ff7a1c,
+    #2a0f4a 14%,
+    #12061f 60%
+  ); /* Brilho laranja no horizonte, escurecendo para baixo. */
+  border-top: 2px solid rgba(255, 194, 61, 0.8); /* A linha do horizonte, amarela. */
+  z-index: 2; /* Na frente do sol. */
+}
+
+.chao::before {
+  content: ""; /* Pseudo-elemento vazio, só para desenhar a grade. */
+  position: absolute; /* Dentro do chão. */
+  inset: -80% -60% 0 -60%; /* Bem maior que o chão, para a grade parecer infinita. */
+  background-image:
+    linear-gradient(to right, rgba(255, 79, 160, 0.75) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(255, 79, 160, 0.75) 2px, transparent 2px); /* Linhas verticais e horizontais cor-de-rosa. */
+  background-size: 64px 64px; /* Cada quadrado da grade tem 64px. */
+  transform: rotateX(
+    66deg
+  ); /* Inclina a grade para trás, criando a perspectiva de chão. */
+  transform-origin: top; /* Inclina a partir do topo. */
+  animation: grade 1.2s linear infinite; /* A grade anda sem parar, como se eu estivesse dirigindo. */
+}
+
+@keyframes grade {
+  from {
+    background-position: 0 0;
+  } /* Posição inicial. */
+  to {
+    background-position: 0 64px;
+  } /* Desliza exatamente um quadrado, e o ciclo recomeça sem pulo. */
+}
+
+.heroi-conteudo {
+  position: relative; /* Fica na frente do cenário. */
+  z-index: 5; /* Garante que está por cima de tudo. */
+  width: 100%; /* Largura total... */
+  max-width: 1100px; /* ...mas nunca mais de 1100px. */
+  margin: 0 auto; /* Centraliza na tela. */
+  padding: 110px var(--margem) 150px; /* Espaço em cima (topo fixo), nos lados e embaixo (chão). */
+}
+
+.heroi h1 {
+  font-size: clamp(34px, 7vw, 84px); /* Cresce com a tela, entre 34px e 84px. */
+  margin-bottom: 24px; /* Espaço até o parágrafo. */
+  filter: drop-shadow(
+    0 2px 16px rgba(12, 6, 20, 0.6)
+  ); /* Sombra que contorna as letras, para dar leitura sobre o céu. */
+}
+
+.heroi h1 span {
+  color: var(--amarelo); /* A palavra "projetos" em amarelo. */
+}
+
+.heroi-texto {
+  max-width: 540px; /* Parágrafo estreito para ler com conforto. */
+  font-size: clamp(17px, 2vw, 20px); /* Tamanho responsivo. */
+  text-shadow: 0 1px 12px rgba(12, 6, 20, 0.8); /* Sombra suave atrás das letras. */
+  margin-bottom: 28px; /* Espaço até o botão. */
+}
+
+/* ===== PASSO 6: seções comuns ===== */
+
+.secao {
+  max-width: 1180px; /* Largura máxima do conteúdo. */
+  margin: 0 auto; /* Centralizado. */
+  padding: 90px var(--margem); /* Espaço em cima e embaixo, e a margem dos lados. */
+}
+
+.secao h2 {
+  font-size: clamp(28px, 5vw, 56px); /* Título de seção, tamanho responsivo. */
+  margin-bottom: 44px; /* Espaço até o conteúdo. */
+}
+
+/* ===== PASSO 7: os cartões com prévia ===== */
+
+.cartoes {
+  display: grid; /* Grade: organiza os cartões em linhas e colunas. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 300px), 360px)
+  ); /* Quantas colunas couberem, cada uma entre 300px e 360px de largura (ou a tela toda, se for menor). */
+  justify-content: center; /* Centraliza as colunas na tela. */
+  gap: 28px; /* Espaço entre os cartões. */
+}
+
+.cartao {
+  display: flex; /* Flexbox em coluna: prévia em cima, texto embaixo. */
+  flex-direction: column; /* Um embaixo do outro. */
+  background: var(--cartao); /* Fundo roxo escuro. */
+  border: 1px solid var(--linha); /* Borda fina. */
+  border-radius: 22px; /* Cantos bem arredondados. */
+  overflow: hidden; /* Corta o conteúdo nos cantos arredondados. */
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s,
+    box-shadow 0.3s; /* Anima o levantar e o brilho. */
+}
+
+.cartao:hover {
+  transform: translateY(-8px); /* Ao passar o mouse, o cartão sobe 8px. */
+  border-color: var(--rosa); /* A borda fica rosa. */
+  box-shadow: 0 20px 50px rgba(230, 38, 159, 0.28); /* E aparece uma sombra magenta embaixo. */
+}
+
+.previa {
+  position: relative; /* Para o iframe e o link se posicionarem dentro da prévia. */
+  width: 100%; /* Largura total do cartão. */
+  aspect-ratio: 16 / 10; /* Proporção de tela de computador, sempre. */
+  overflow: hidden; /* Corta o que o site de dentro tiver de sobra. */
+  background: linear-gradient(
+    135deg,
+    var(--violeta),
+    var(--magenta)
+  ); /* Fundo colorido que aparece enquanto o site carrega (ou se ele não carregar). */
+  border-bottom: 1px solid var(--linha); /* Linha fina separando a prévia do texto. */
+}
+
+.previa iframe {
+  position: absolute; /* Posição livre dentro da prévia. */
+  top: 0; /* Colado no alto. */
+  left: 0; /* Colado à esquerda. */
+  width: 1280px; /* O site carrega com largura de computador, como se a janela tivesse 1280px... */
+  height: 800px; /* ...e 800px de altura. */
+  border: 0; /* Sem borda padrão do iframe. */
+  background: transparent; /* Sem fundo próprio: se o site não carregar, aparece o degradê colorido que está atrás. */
+  transform: scale(
+    var(--escala)
+  ); /* ...e eu ENCOLHO tudo para caber no cartão. scale(0.2815) deixa o site com 28,15% do tamanho: 1280px viram 360px. */
+  transform-origin: top left; /* Encolhe a partir do canto de cima à esquerda. */
+  pointer-events: none; /* Os cliques não entram no iframe: quem recebe o clique é o link que fica por cima. */
+}
+
+.previa-link {
+  position: absolute; /* Por cima da prévia. */
+  inset: 0; /* Cobre a prévia inteira. */
+  z-index: 2; /* Na frente do iframe. */
+  background: linear-gradient(
+    180deg,
+    transparent 60%,
+    rgba(12, 6, 20, 0.5)
+  ); /* Um leve escurecimento embaixo, que também deixa claro que dá para clicar. */
+}
+
+.cartao:hover .previa-link {
+  background: rgba(
+    12,
+    6,
+    20,
+    0.25
+  ); /* Ao passar o mouse no cartão, a prévia escurece um pouco. */
+}
+
+.cartao-corpo {
+  display: flex; /* Flexbox em coluna. */
+  flex-direction: column; /* Um embaixo do outro. */
+  flex: 1; /* Ocupa o espaço que sobrar, empurrando os botões para o fim. */
+  padding: 22px 22px 24px; /* Espaço interno. */
+}
+
+.categoria {
+  margin-bottom: 8px; /* Espaço até o título. */
+  font-family: var(--fonte-mono); /* Fonte monoespaçada. */
+  font-size: 12px; /* Pequena. */
+  letter-spacing: 0.14em; /* Bem espaçada. */
+  text-transform: uppercase; /* Maiúsculas. */
+  color: var(--rosa); /* Rosa choque. */
+}
+
+.cartao h3 {
+  font-size: 20px; /* Tamanho do nome do projeto. */
+  margin-bottom: 12px; /* Espaço até a descrição. */
+}
+
+.descricao {
+  font-size: 17px; /* Um pouco menor que o texto padrão. */
+  color: var(--suave); /* Lilás claro. */
+}
+
+.tags {
+  display: flex; /* Etiquetas em linha. */
+  flex-wrap: wrap; /* Quebram se faltar espaço. */
+  gap: 8px; /* Espaço entre elas. */
+  margin: 4px 0 22px; /* Espaço em cima e embaixo. */
+  padding: 0; /* Sem espaço interno. */
+  list-style: none; /* Tiro os marcadores da lista. */
+}
+
+.tags li {
+  padding: 3px 11px; /* Espaço interno. */
+  border: 1px solid var(--linha); /* Borda fina. */
+  border-radius: 999px; /* Formato de pílula. */
+  font-family: var(--fonte-mono); /* Fonte monoespaçada. */
+  font-size: 12px; /* Pequena. */
+  color: var(--turquesa); /* Turquesa. */
+}
+
+.botoes {
+  display: flex; /* Botões em linha. */
+  flex-wrap: wrap; /* Quebram se faltar espaço. */
+  gap: 10px; /* Espaço entre eles. */
+  margin-top: auto; /* Empurra os botões para o fim do cartão, alinhando todos os cartões. */
+}
+
+/* ===== PASSO 8: sobre mim ===== */
+
+.sobre-cartao {
+  max-width: just(
+    720px,
+    100%
+  ); /* Cartão nunca maior que 720px, mas encolhe na tela pequena. */
+  padding: 28px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  color: var(--suave);
+  font-size: 21px;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.sobre-cartao p {
+  margin: 0;
+}
+
+.sobre-cartao:hover {
+  transform: translateY(-6px);
+  border-color: var(--amarelo);
+  box-shadow: 0 16px 44px rgba(255, 194, 61, 0.2);
+}
+
+/* ===== PASSO 9: contato ===== */
+
+.contato {
+  text-align: center; /* Tudo centralizado nesta seção. */
+}
+
+.contato-texto {
+  max-width: 600px; /* Parágrafo estreito. */
+  margin: -16px auto 40px; /* Sobe um pouco, centraliza e deixa espaço embaixo. */
+  color: var(--suave); /* Lilás claro. */
+}
+
+.contato-links {
+  display: grid; /* Grade. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 260px), 1fr)
+  ); /* Quantas colunas couberem, cada uma com no mínimo 260px. */
+  gap: 18px; /* Espaço entre os cartões. */
+}
+
+.contato-cartao {
+  display: flex; /* Flexbox em coluna. */
+  flex-direction: column; /* Um embaixo do outro. */
+  gap: 6px; /* Espaço entre o rótulo e o detalhe. */
+  padding: 28px 20px; /* Espaço interno. */
+  text-decoration: none; /* Sem sublinhado. */
+  background: var(--cartao); /* Fundo escuro. */
+  border: 1px solid var(--linha); /* Borda fina. */
+  border-radius: 20px; /* Cantos arredondados. */
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s; /* Anima o levantar e o brilho. */
+}
+
+.contato-cartao:hover {
+  transform: translateY(-6px); /* Sobe 6px. */
+  border-color: var(--amarelo); /* Borda amarela. */
+  box-shadow: 0 16px 44px rgba(255, 194, 61, 0.2); /* Sombra dourada. */
+}
+
+.contato-rotulo {
+  font-family: var(--fonte-titulo); /* Fonte pesada. */
+  font-size: 22px; /* Tamanho do nome do contato. */
+  text-transform: uppercase; /* Maiúsculas. */
+  background: var(--por-do-sol); /* Degradê. */
+  -webkit-background-clip: text; /* Recorte no formato das letras. */
+  background-clip: text; /* Versão padrão. */
+  color: transparent; /* Letra transparente. */
+}
+
+.contato-detalhe {
+  font-family: var(--fonte-mono); /* Fonte monoespaçada. */
+  font-size: 14px; /* Pequena. */
+  color: var(--suave); /* Discreta. */
+  overflow-wrap: anywhere; /* Endereços longos quebram em vez de estourar o cartão. */
+}
+
+/* ===== PASSO 10: rodapé ===== */
+
+.rodape {
+  padding: 32px var(--margem) 40px; /* Espaço interno. */
+  text-align: center; /* Centralizado. */
+  border-top: 1px solid var(--linha); /* Linha fina no alto. */
+  color: var(--suave); /* Cor discreta. */
+  font-size: 16px; /* Um pouco menor. */
+}
+
+.rodape p {
+  margin: 0; /* Sem margem. */
+}
+
+/* ===== PASSO 11: telas pequenas (celular) ===== */
+
+@media (max-width: 640px) {
+  /* Anotação: tudo dentro deste bloco só vale em telas com 640px de largura ou menos. */
+
+  body {
+    font-size: 17px; /* Texto um pouco menor. */
+  }
+
+  .sol {
+    right: -14%; /* No celular, o sol vai mais para o canto... */
+    width: 58vw; /* ...e tem um tamanho proporcional à tela. */
+    opacity: 0.85; /* E fica mais suave, para não brigar com o texto. */
+  }
+
+  .heroi::after {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 6, 20, 0.2),
+      rgba(12, 6, 20, 0.6)
+    ); /* No celular o texto ocupa a largura toda, então a camada escura é de cima para baixo. */
+  }
+
+  .heroi-conteudo {
+    padding-bottom: 130px; /* Menos espaço embaixo. */
+  }
+
+  .secao {
+    padding: 64px var(--margem); /* Seções menos altas. */
+  }
+}
+
+@media (max-width: 400px) {
+  /* Anotação: aqui o cartão tem a largura da tela menos as margens, então encolho um pouco mais a prévia. */
+
+  :root {
+    --escala: 0.27; /* 1280px x 0,27 = 345px, que cabe no cartão. */
+  }
+}
+
+@media (max-width: 359px) {
+  /* Telas bem estreitas: o cartão fica menor, então eu encolho mais as prévias. */
+
+  :root {
+    --escala: 0.25; /* O site da prévia fica com 25% do tamanho (1280px viram 320px). */
+  }
+}
+
+@media (max-width: 319px) {
+  :root {
+    --escala: 0.22; /* Em telas ainda menores, 22%. */
+  }
+}
+
+/* ===== PASSO 12: respeitar quem prefere menos movimento ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Anotação: algumas pessoas ativam, no sistema, a opção "reduzir movimento" (por enjoo ou desconforto).
+     Esta regra desliga as animações para elas. */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important; /* Desliga todas as animações. */
+    transition: none !important; /* Desliga todas as transições. */
+  }
+
+  html {
+    scroll-behavior: auto; /* A rolagem deixa de ser suave. */
+  }
+}
