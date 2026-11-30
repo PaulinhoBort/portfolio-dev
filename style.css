@@ -646,6 +646,25 @@ p {
 @media (max-width: 640px) {
   /* Anotação: tudo dentro deste bloco só vale em telas com 640px de largura ou menos. */
 
+  .topo {
+    gap: 12px;
+    padding: 12px clamp(12px, 4vw, 20px);
+  }
+
+  .logo {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+
+  .menu {
+    gap: clamp(8px, 2.5vw, 16px);
+  }
+
+  .menu a {
+    font-size: clamp(10px, 2.8vw, 12px);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
   body {
     font-size: 17px; /* Texto um pouco menor. */
   }
